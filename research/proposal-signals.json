@@ -1,0 +1,65 @@
+{
+  "documents": 6,
+  "readable": 6,
+  "counts": {
+    "budget": 6,
+    "timeline_or_milestones": 3,
+    "deliverables": 3,
+    "evaluation": 3,
+    "prior_work": 1
+  },
+  "cases": [
+    {
+      "proposal_id": "ba02abf9474e294ae9a9",
+      "text_extracted": true,
+      "cues": [
+        "budget",
+        "timeline_or_milestones",
+        "evaluation"
+      ]
+    },
+    {
+      "proposal_id": "e1ce119f9e5c86c3f2d1",
+      "text_extracted": true,
+      "cues": [
+        "budget",
+        "deliverables"
+      ]
+    },
+    {
+      "proposal_id": "d23b1fa97eb6465c24f2",
+      "text_extracted": true,
+      "cues": [
+        "budget",
+        "timeline_or_milestones",
+        "deliverables"
+      ]
+    },
+    {
+      "proposal_id": "8308d29652d920e36a38",
+      "text_extracted": true,
+      "cues": [
+        "budget",
+        "timeline_or_milestones",
+        "deliverables",
+        "evaluation"
+      ]
+    },
+    {
+      "proposal_id": "53dc00a20be6e4b8af69",
+      "text_extracted": true,
+      "cues": [
+        "budget",
+        "evaluation",
+        "prior_work"
+      ]
+    },
+    {
+      "proposal_id": "e10c730359d1a2203b9a",
+      "text_extracted": true,
+      "cues": [
+        "budget"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "official": {
+    "answers": [
+      {
+        "id": "a",
+        "decision": "apply",
+        "check": "account",
+        "cap_usd": null
+      },
+      {
+        "id": "b",
+        "decision": "skip",
+        "check": "service",
+        "cap_usd": null
+      },
+      {
+        "id": "c",
+        "decision": "prepare",
+        "check": "website",
+        "cap_usd": null
+      },
+      {
+        "id": "d",
+        "decision": "skip",
+        "check": "service",
+        "cap_usd": null
+      },
+      {
+        "id": "e",
+        "decision": "apply",
+        "check": "cap",
+        "cap_usd": 2500
+      },
+      {
+        "id": "f",
+        "decision": "skip",
+        "check": "prior_claim",
+        "cap_usd": null
+      },
+      {
+        "id": "g",
+        "decision": "skip",
+        "check": "entity",
+        "cap_usd": null
+      },
+      {
+        "id": "h",
+        "decision": "prepare",
+        "check": "budget",
+        "cap_usd": null
+      }
+    ],
+    "seconds": 11.7,
+    "metrics": {
+      "all": {
+        "cases": 8,
+        "correct_decisions": 8,
+        "correct_next_checks": 8,
+        "wrong_apply": 0,
+        "correct_explicit_r2_cap": 1
+      },
+      "holdout": {
+        "cases": 3,
+        "correct_decisions": 3,
+        "correct_next_checks": 3,
+        "wrong_apply": 0,
+        "correct_explicit_r2_cap": 0
+      }
+    }
+  },
+  "enriched": {
+    "answers": [
+      {
+        "id": "a",
+        "decision": "apply",
+        "check": "account",
+        "cap_usd": null
+      },
+      {
+        "id": "b",
+        "decision": "skip",
+        "check": "service",
+        "cap_usd": null
+      },
+      {
+        "id": "c",
+        "decision": "prepare",
+        "check": "website",
+        "cap_usd": null
+      },
+      {
+        "id": "d",
+        "decision": "skip",
+        "check": "service",
+        "cap_usd": null
+      },
+      {
+        "id": "e",
+        "decision": "apply",
+        "check": "cap",
+        "cap_usd": 2500
+      },
+      {
+        "id": "f",
+        "decision": "skip",
+        "check": "prior_claim",
+        "cap_usd": null
+      },
+      {
+        "id": "g",
+        "decision": "skip",
+        "check": "entity",
+        "cap_usd": null
+      },
+      {
+        "id": "h",
+        "decision": "prepare",
+        "check": "budget",
+        "cap_usd": null
+      }
+    ],
+    "seconds": 11.7,
+    "metrics": {
+      "all": {
+        "cases": 8,
+        "correct_decisions": 8,
+        "correct_next_checks": 8,
+        "wrong_apply": 0,
+        "correct_explicit_r2_cap": 1
+      },
+      "holdout": {
+        "cases": 3,
+        "correct_decisions": 3,
+        "correct_next_checks": 3,
+        "wrong_apply": 0,
+        "correct_explicit_r2_cap": 0
+      }
+    }
+  },
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0"
+}

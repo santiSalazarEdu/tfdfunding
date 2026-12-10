@@ -1,0 +1,34 @@
+{
+  "cutoff_us_opportunity_open_date": "2026-12-09",
+  "unique": 2648,
+  "by_type": {
+    "application_form": 1,
+    "budget_template": 1,
+    "opportunity": 2100,
+    "submitted_proposal": 546
+  },
+  "by_source": {
+    "fid": 2,
+    "grants.gov": 2000,
+    "minciencias": 100,
+    "ogrants": 546
+  },
+  "us_agency_codes": 217,
+  "us_without_close_date": 335,
+  "us_negative_windows_excluded_from_median": 0,
+  "us_median_calendar_days_open_to_close": 40,
+  "us_windows_at_most_30_days": 433,
+  "us_status_at_collection": {
+    "archived": 793,
+    "closed": 569,
+    "forecasted": 311,
+    "posted": 327
+  },
+  "proposal_reported_outcomes": {
+    "funded": 440,
+    "partially funded": 1,
+    "unfunded": 86,
+    "unknown": 19
+  },
+  "sha256": "ecd63771e4d8a6a90885e819c07851078137a664ab4813ad39485e1b6b545833"
+}
