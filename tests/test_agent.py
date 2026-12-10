@@ -92,12 +92,18 @@ class FundingAgentTest(unittest.TestCase):
         stand_in.write_text("#!/bin/sh\necho ok >> turns\n")
         stand_in.chmod(0o700)
         env = dict(os.environ, PATH=str(self.work) + os.pathsep + os.environ["PATH"])
-        cmd = [sys.executable, SCRIPTS / "ciclo.py", "--hasta", self.permit["hasta"],
+        catalogue = self.work / "catalogo.json"
+        catalogue.write_text(json.dumps({"schemaVersion": 1, "source": "https://thefoundersdegree.com/hackathon/",
+            "opportunities": [{"id": "demo", "program": "Demo", "route": "Directa", "benefit": "Piloto",
+            "context": "Prueba", "sourceUrl": "https://example.org/", "pageUrl": "https://example.org/",
+            "filters": [], "layer": "data"}]}))
+        cmd = [sys.executable, SCRIPTS / "ciclo.py", "--archivo-catalogo", catalogue, "--hasta", self.permit["hasta"],
                "--una-vez", "--cada-horas", "24", "--ciclos", "2"]
         for count in ("2", "2", "1"):
             cmd[-1] = count
             subprocess.run(cmd, cwd=self.work, env=env, check=True)
         self.assertEqual((self.work / "turns").read_text().splitlines(), ["ok"])
+        self.assertTrue((self.work / "catalogo-web.sqlite3").is_file())
 
 
 if __name__ == "__main__":

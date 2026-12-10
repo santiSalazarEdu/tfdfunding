@@ -10,3 +10,4 @@
 !/tfdfunding/scripts/*.py
 !/tests/
 !/tests/test_agent.py
+!/tests/test_catalogue.py

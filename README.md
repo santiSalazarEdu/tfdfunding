@@ -2,7 +2,7 @@
 
 Trae el sitio de tu empresa y un gasto que quieras cubrir. El agente investiga qué programas encajan, trabaja contigo en las solicitudes y guarda lo que necesita para retomarlas después.
 
-**[Descargar la skill para el evento](https://github.com/santiSalazarEdu/tfdfunding/releases/latest/download/tfdfunding.zip)** · [Leer las instrucciones del agente](tfdfunding/SKILL.md)
+**[Descargar la skill](https://thefoundersdegree.com/hackathon/tfdfunding.zip)** · [Descargar las diapositivas](https://thefoundersdegree.com/hackathon/guia.pptx) · [Guía del taller](https://thefoundersdegree.com/hackathon/#guia) · [Versiones en GitHub](https://github.com/santiSalazarEdu/tfdfunding/releases)
 
 ### Empieza en el hackathon
 
@@ -14,8 +14,8 @@ Trae el sitio de tu empresa y un gasto que quieras cubrir. El agente investiga q
 
 ### Después del taller
 
-Pide «retoma mi expediente, revisa las respuestas pendientes y busca nuevas convocatorias». Para programarlo, acuerda con tu agente una frecuencia y una fecha final. El paquete incluye un ejecutor opcional para Codex y Python en macOS/Linux. [Continuidad y permisos](tfdfunding/references/continuidad.md)
+Pide «retoma mi expediente, actualiza el catálogo, revisa las respuestas pendientes y busca nuevas convocatorias». La primera importación incorpora todas las vías publicadas en la web. Las siguientes identifican altas, cambios, ausencias y reapariciones. Tu expediente privado conserva tus decisiones y recibos. Puedes usar el agente después del taller y volver sin programar nada. Para acordar seguimiento automático, define frecuencia, número máximo de turnos, vencimiento y permisos. El ejecutor opcional para Codex y Python en macOS/Linux actualiza el catálogo en cada turno autorizado. [Importación, ejecución y pausa](tfdfunding/references/continuidad.md)
 
-El catálogo recoge 109 vías identificadas por The Founders Degree en diciembre de 2026. Algunas son excluyentes, canjes del evento o programas ya cerrados. El agente comprueba las condiciones actuales para tu empresa antes de aplicar. La instalación no concede acceso a tu correo, navegador ni documentos.
+El [catálogo web completo](https://thefoundersdegree.com/hackathon/oportunidades.json) incluye convocatorias, canjes del evento, referidos y vías excluyentes. El CSV del paquete conserva la matriz histórica de diciembre de 2026. El agente comprueba vigencia y conveniencia para tu empresa antes de aplicar. La instalación no concede acceso a tu correo, navegador ni documentos.
 
 Basada en la matriz y la skill inicial preparadas por Juan Fernando para el AI Funding Hackathon de The Founders Degree.

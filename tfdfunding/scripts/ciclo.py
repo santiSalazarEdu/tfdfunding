@@ -9,6 +9,9 @@ import sqlite3
 import subprocess
 import sys
 import time
+from urllib.error import URLError
+
+from catalogo import run as read_catalogue
 
 
 def main():
@@ -17,6 +20,7 @@ def main():
     parser.add_argument("--ciclos", type=int, required=True, help="Máximo total del plan")
     parser.add_argument("--hasta", required=True, help="Fecha ISO con hora y zona")
     parser.add_argument("--una-vez", action="store_true", help="Un turno si ya vence")
+    parser.add_argument("--archivo-catalogo", type=Path, help="Usa una copia JSON local en este turno")
     args = parser.parse_args()
     expiry = datetime.fromisoformat(args.hasta)
     if (expiry.utcoffset() is None or not math.isfinite(args.cada_horas)
@@ -52,10 +56,20 @@ def main():
             stamp = now.isoformat()
             db.execute("INSERT INTO turnos VALUES (?, 'iniciado')", (stamp,))
             db.commit()
+            try:
+                result = read_catalogue("actualizar", args.archivo_catalogo)
+                news = (f"Catálogo actualizado con {result['presentes']} vías y {len(result['cambios'])} cambios. "
+                        "Consulta catalogo.py ver --cambios y los expedientes relacionados.")
+            except (ValueError, OSError, sqlite3.Error, URLError) as error:
+                print(f"No se actualizó el catálogo: {error}", file=sys.stderr)
+                news = "Falló la actualización. Indica la fecha y origen de la última copia si existe."
+            remaining = (expiry - datetime.now(timezone.utc)).total_seconds()
+            if remaining <= 0 or Path("PAUSA").exists() or not Path("mandato.md").is_file():
+                return
             # Una caída consume su turno. El próximo ciclo reconcilia el expediente.
             run = subprocess.run(["codex", "exec", "--skip-git-repo-check", "--sandbox",
-                                  "workspace-write", prompt], stdin=subprocess.DEVNULL,
-                                 pass_fds=(lock.fileno(),), timeout=min(1800, (expiry - now).total_seconds()), check=False)
+                                  "workspace-write", prompt + " " + news], stdin=subprocess.DEVNULL,
+                                 pass_fds=(lock.fileno(),), timeout=min(1800, remaining), check=False)
             db.execute("UPDATE turnos SET resultado=? WHERE inicio=?",
                        (str(run.returncode), stamp))
             db.commit()
