@@ -1,0 +1,110 @@
+ID,Programa / vía,Regla de inversión,Tipo de beneficio,Fuente / enlace
+TFD-001,Apify – beneficio del evento,Sin mínimo de inversión,Canje evento,https://thefoundersdegree.com/hackathon/
+TFD-002,Lovable Community Events – hackathon,Sin mínimo de inversión,Canje evento,https://lovable.dev/
+TFD-003,n8n Cloud Pro – hackathon,Sin mínimo de inversión,Canje evento,https://n8n.io/
+TFD-004,Watahub – hackathon,Sin mínimo de inversión,Canje evento,https://thefoundersdegree.com/hackathon/
+TFD-005,ElevenLabs Creator – hackathon,Sin mínimo de inversión,Canje evento,https://thefoundersdegree.com/hackathon/
+TFD-006,Notion – vía cohorte TFD,Referido o afiliación,Canje/alianza,https://www.notion.com/startups
+TFD-007,Google Cloud Scale,Exige inversión previa,Créditos,https://cloud.google.com/startup/benefits
+TFD-008,Google Cloud Scale AI,Exige inversión previa,Créditos,https://cloud.google.com/startup/ai
+TFD-009,Cloudflare – autofinanciada,Sin mínimo de inversión,Créditos,https://www.cloudflare.com/startups/
+TFD-010,Cloudflare – nivel aliado,Inversión o aliado,Créditos,https://www.cloudflare.com/startups/
+TFD-011,FID – Stage 1,Sin mínimo de inversión,Subvención,https://fundinnovation.dev/
+TFD-012,Databricks / Neon – entrada,Sin mínimo de inversión,Créditos,https://www.databricks.com/product/startups
+TFD-013,Databricks / Neon – avanzada,Inversión o aliado,Créditos,https://www.databricks.com/product/startups
+TFD-014,AWS Activate Portfolio,Referido o afiliación,Créditos,https://aws.amazon.com/startups/credits/
+TFD-015,AWS Activate – IA por invitación,Referido o afiliación,Créditos,https://aws.amazon.com/startups/credits/
+TFD-016,Zoom AI Launchpad,Sin mínimo de inversión,Créditos,https://www.zoom.ai/es/ai-launchpad
+TFD-017,Microsoft for Startups – vía directa,Sin mínimo de inversión,Créditos,https://learn.microsoft.com/en-us/startups/standard-benefits/unlock-more-benefits
+TFD-018,Microsoft for Startups – vía red de inversionistas,Referido o afiliación,Créditos,https://learn.microsoft.com/en-us/startups/benefits
+TFD-019,PLAI Accelerator – piloto,Sin mínimo de inversión,Financiación de piloto,https://www.f6s.com/mondadori-plai-2026/apply
+TFD-020,Render – Prototype,Exige inversión previa,Créditos,https://render.com/startups
+TFD-021,Render – nivel IA aliado,Exige inversión previa,Créditos,https://render.com/startups
+TFD-022,Deepgram – directo,Sin mínimo de inversión,Créditos,https://deepgram.com/startups
+TFD-023,Deepgram – ofertas de aliados,Referido o afiliación,Créditos,https://deepgram.com/startups
+TFD-024,UNICEF Venture Fund,Sin mínimo de inversión,Subvención sin equity,https://www.unicefventurefund.org/
+TFD-025,Claude for Startups – fondos,Referido o afiliación,Créditos,https://claude.com/programs/startups
+TFD-026,Start-Up Chile – Growth,Sin mínimo de inversión,Cofinanciación,https://startupchile.org/postula/
+TFD-027,Together AI – Build,Inversión por verificar,Créditos,https://www.together.ai/startup-accelerator
+TFD-028,Together AI – Scale,Exige inversión previa,Créditos,https://www.together.ai/startup-accelerator
+TFD-029,Together AI – Grow,Exige inversión previa,Créditos,https://www.together.ai/startup-accelerator
+TFD-030,PostHog for Startups,Sin mínimo de inversión,Créditos,https://posthog.com/startups
+TFD-031,Vercel for Startups,Exige inversión previa,Créditos,https://vercel.com/startups
+TFD-032,Firecrawl for Startups,Sin mínimo de inversión,Créditos adicionales,https://www.firecrawl.dev/startups
+TFD-033,Resend – YC,Referido o afiliación,Créditos,https://resend.com/
+TFD-034,Resend – Free,Sin postulación,Plan gratuito,https://resend.com/pricing
+TFD-035,E2B for Startups,Sin mínimo de inversión,Créditos,https://e2b.dev/startups
+TFD-036,MongoDB Atlas – entrada,Sin mínimo de inversión,Créditos,https://www.mongodb.com/startups
+TFD-037,MongoDB Atlas – ofertas de aliados,Referido o afiliación,Créditos,https://www.mongodb.com/startups
+TFD-038,AIT5 Colombia,Sin mínimo de inversión,Cupo y premio competitivo,https://web.icetex.gov.co/es/-/academia-industry-training-ait-colombia-5
+TFD-039,EU–LAC Digital Accelerator #6,Sin mínimo de inversión,Financiación de piloto,https://eulacdigitalaccelerator.com/open-call/
+TFD-040,GitHub for Startups,Exige inversión previa,Créditos,https://github.com/enterprise/startups
+TFD-041,LangSmith Build,Exige inversión previa,Descuento,https://www.langchain.com/startups
+TFD-042,LangSmith Scale,Exige inversión previa,Créditos,https://www.langchain.com/startups
+TFD-043,Intercom – referido TFD,Referido o afiliación,Descuento y cupo Fin,https://www.intercom.com/early-stage
+TFD-044,AWS Activate Founders,Sin mínimo de inversión,Créditos,https://aws.amazon.com/startups/credits/
+TFD-045,Granola for Startups,Exige inversión previa,Licencias,https://www.granola.ai/
+TFD-046,Google Cloud Start,Sin mínimo de inversión,Créditos,https://cloud.google.com/startup/early-stage
+TFD-047,LinkedIn Ads + Adobe Express,Sin postulación,Promoción con gasto,https://business.linkedin.com/marketing-solutions/ads
+TFD-048,Supabase – vía AWS Activate,Exige inversión previa,Créditos,https://supabase.com/
+TFD-049,IBM Cloud Free Tier,Sin postulación,Plan/prueba,https://www.ibm.com/cloud/free
+TFD-050,Vercel Meetup SDK,No es convocatoria startup,Apoyo a organizadores,https://vercel.com/
+TFD-051,Lovable for Startups – beta,Referido o afiliación,Beneficio de software,https://lovable.dev/
+TFD-052,Figma Starter,Sin postulación,Plan gratuito,https://www.figma.com/pricing/
+TFD-053,Supabase Free,Sin postulación,Plan gratuito,https://supabase.com/pricing
+TFD-054,WorkOS AuthKit,Sin postulación,Plan gratuito,https://workos.com/pricing
+TFD-055,Pinecone for Startups,Sin mínimo de inversión,Créditos/descuento,https://www.pinecone.io/startups/
+TFD-056,ElevenLabs Startup Grants,Sin mínimo de inversión,Créditos de voz,https://elevenlabs.io/startup-grants
+TFD-057,Sentry para startups,Sin mínimo de inversión,Descuento,https://sentry.io/for/startups/
+TFD-058,Notion for Startups – directo,Sin mínimo de inversión,Licencias,https://www.notion.com/startups
+TFD-059,Notion for Startups – referido,Referido o afiliación,Licencias,https://www.notion.com/startups
+TFD-060,Figma for Education,Académico,Licencias,https://www.figma.com/education/
+TFD-061,Notion para educación,Académico,Licencias,https://www.notion.com/product/notion-for-education
+TFD-062,Azure for Students,Académico,Créditos,https://azure.microsoft.com/en-us/free/students
+TFD-063,Cursor para estudiantes,Académico,Licencias/promoción,https://cursor.com/students
+TFD-064,Canva para educación,Académico,Licencias,https://www.canva.com/education/
+TFD-065,Twilio Trial,Sin postulación,Prueba,https://www.twilio.com/
+TFD-066,Shopify Trial,Sin postulación,Prueba,https://www.shopify.com/free-trial
+TFD-067,Brave Search API,Sin postulación,Cuota gratuita,https://brave.com/search/api/
+TFD-068,Contentsquare Free,Sin postulación,Plan gratuito,https://contentsquare.com/
+TFD-069,Gemini API / AI Studio,Sin postulación,Cuota gratuita,https://ai.google.dev/gemini-api/docs/pricing
+TFD-070,Hugging Face Spaces,Sin postulación,Plan gratuito,https://huggingface.co/spaces
+TFD-071,Granola for Students,Académico,Licencias,https://www.granola.ai/
+TFD-072,Apify – startups,Sin mínimo de inversión,Descuento,https://apify.com/
+TFD-073,Apify – universidades,Académico,Descuento,https://apify.com/
+TFD-074,Apify – Free,Sin postulación,Plan gratuito,https://apify.com/pricing
+TFD-075,Apify – Creator,No es convocatoria startup,Programa de creadores,https://apify.com/
+TFD-076,Fireflies.ai – Free / Trial,Sin postulación,Plan/prueba,https://fireflies.ai/pricing
+TFD-077,Fireflies.ai – educativo,Académico,Descuento,https://fireflies.ai/
+TFD-078,PhantomBuster,Sin postulación,Prueba,https://phantombuster.com/
+TFD-079,Firecrawl – estudiantes,Académico,Créditos,https://www.firecrawl.dev/
+TFD-080,Firecrawl – Free,Sin postulación,Plan gratuito,https://www.firecrawl.dev/pricing
+TFD-081,Amplitude for Startups,Sin mínimo de inversión,Licencias,https://amplitude.com/startups
+TFD-082,Mixpanel for Startups,Inversión por verificar,Licencias,https://mixpanel.com/startups/
+TFD-083,Clay Startup Partner Program,Referido o afiliación,Beneficio de software,https://www.clay.com/
+TFD-084,GitHub Student Developer Pack,Académico,Licencias y beneficios,https://education.github.com/pack
+TFD-085,GroqCloud Free,Sin postulación,Cuota gratuita,https://groq.com/
+TFD-086,Luma Free,Sin postulación,Plan gratuito,https://luma.com/
+TFD-087,Slack Free,Sin postulación,Plan gratuito,https://slack.com/pricing
+TFD-088,Linear for Startups,Referido o afiliación,Licencias,https://linear.app/startups
+TFD-089,n8n Startup Plan,Sin mínimo de inversión,Descuento,https://n8n.io/
+TFD-090,HubSpot CRM gratuito,Sin postulación,Plan gratuito,https://www.hubspot.com/products/crm
+TFD-091,Attio for Startups,Exige inversión previa,Descuento,https://attio.com/startups
+TFD-092,Zoho CRM gratuito,Sin postulación,Plan gratuito,https://www.zoho.com/crm/
+TFD-093,Salesforce Launchpad / vía Slack,Exige inversión previa,Licencias/descuento,https://www.salesforce.com/
+TFD-094,Google Ads,Sin postulación,Promoción con gasto,https://ads.google.com/
+TFD-095,TikTok Ads,Sin postulación,Promoción con gasto,https://ads.tiktok.com/
+TFD-096,Microsoft Advertising,Sin postulación,Promoción con gasto,https://ads.microsoft.com/
+TFD-097,Pinterest Ads,Sin postulación,Promoción con gasto,https://ads.pinterest.com/
+TFD-098,Amazon Ads Sponsored Products,Sin postulación,Promoción por invitación,https://advertising.amazon.com/
+TFD-099,Apollo for Startups,Referido o afiliación,Descuento,https://www.apollo.io/
+TFD-100,Stripe for Startups,Exige inversión previa,Créditos/comisiones,https://stripe.com/startups
+TFD-101,Wompi Colombia,Sin postulación,Servicio de pagos,https://wompi.com/
+TFD-102,NVIDIA Inception,Sin mínimo de inversión,Membresía,https://www.nvidia.com/en-us/startups/
+TFD-103,OpenAI for Startups,Referido o afiliación,Créditos de API,https://openai.com/startups/
+TFD-104,HubSpot Bootstrap,Sin mínimo de inversión,Descuento,https://www.hubspot.com/startups
+TFD-105,HubSpot for Startups – afiliados,Referido o afiliación,Descuento,https://www.hubspot.com/startups
+TFD-106,Hostinger Restore,Sin mínimo de inversión,Licencias,https://www.hostinger.com/
+TFD-107,SENA Fondo Emprender,Sin mínimo de inversión,Capital semilla condicionado,https://www.fondoemprender.com/SitePages/FondoEmprenderConvocatoriasVigentes.aspx
+TFD-108,Y Combinator,Ofrece inversión / equity,Inversión con SAFE,https://www.ycombinator.com/apply
+TFD-109,Pygma Debut Fund,Ofrece inversión / equity,Inversión,https://www.pygma.xyz/

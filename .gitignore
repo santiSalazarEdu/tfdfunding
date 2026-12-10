@@ -1,0 +1,12 @@
+*
+!/.gitignore
+!/README.md
+!/tfdfunding/
+!/tfdfunding/SKILL.md
+!/tfdfunding/references/
+!/tfdfunding/references/*.md
+!/tfdfunding/references/catalogo-tfd.csv
+!/tfdfunding/scripts/
+!/tfdfunding/scripts/*.py
+!/tests/
+!/tests/test_agent.py
