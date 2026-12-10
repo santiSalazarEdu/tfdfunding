@@ -11,3 +11,6 @@
 !/tests/
 !/tests/test_agent.py
 !/tests/test_catalogue.py
+!/tfdfunding/requirements.txt
+!/tfdfunding/references/program-evidence.json
+!/tests/test_graph.py

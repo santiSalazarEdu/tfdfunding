@@ -1,8 +1,9 @@
 """Actualiza el índice público de TFD dentro del expediente privado de una empresa."""
 import argparse
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
+import math
 import os
 from pathlib import Path
 import sqlite3
@@ -18,8 +19,50 @@ DATABASE = "catalogo-web.sqlite3"
 TEXT_FIELDS = ("id", "program", "route", "sourceUrl", "benefit", "context", "layer", "pageUrl")
 
 
+def validated_url(value):
+    if not isinstance(value, str):
+        raise ValueError("Se esperaba un enlace web público.")
+    url = urlsplit(value)
+    if url.scheme not in ("https", "http") or not url.hostname or url.username or url.password:
+        raise ValueError("Se esperaba un enlace web público.")
+    return value
+
+
+def required_text(record, names):
+    if not isinstance(record, dict) or any(not isinstance(record.get(k), str) or not record[k].strip()
+                                           for k in names):
+        raise ValueError("Faltan campos de texto en el nivel o consejo del catálogo.")
+    return {k: record[k] for k in names}
+
+
+def checked_levels(levels):
+    if not isinstance(levels, list) or not levels:
+        raise ValueError("Se esperaba una lista de niveles del beneficio.")
+    result = []
+    for row in levels:
+        level = required_text(row, ("access", "kind", "funding", "benefit"))
+        limit = row.get("maximumUsd")
+        if limit is not None and (type(limit) not in (int, float) or not math.isfinite(limit) or limit < 0):
+            raise ValueError("El máximo de un nivel debe ser una cantidad no negativa o null.")
+        result.append({**level, "maximumUsd": limit})
+    return result
+
+
+def checked_advice(value):
+    advice = required_text(value, ("tip", "evidence", "fallback", "sourceUrl"))
+    validated_url(advice["sourceUrl"])
+    if "verifiedOn" in value:
+        advice.update(required_text(value, ("verifiedOn",)))
+        date.fromisoformat(advice["verifiedOn"])
+    if "community" in value:
+        community = required_text(value["community"], ("note", "url"))
+        validated_url(community["url"])
+        advice["community"] = community
+    return advice
+
+
 def load_feed(file):
-    request = Request(FEED, headers={"User-Agent": f"TFD-Funding/1.1 (+{SITE})", "Accept": "application/json"})
+    request = Request(FEED, headers={"User-Agent": f"TFD-Funding/2.0 (+{SITE})", "Accept": "application/json"})
     with (file.open("rb") if file else urlopen(request, timeout=20)) as src:
         raw = src.read(LIMIT + 1)
     if len(raw) > LIMIT:
@@ -51,9 +94,11 @@ def load_feed(file):
                 fields[k] = row[k]
         for k in ("sourceUrl", "pageUrl", "secondarySourceUrl"):
             if k in fields:
-                url = urlsplit(fields[k])
-                if url.scheme not in ("https", "http") or not url.hostname or url.username or url.password:
-                    raise ValueError("Se esperaba un enlace web público.")
+                validated_url(fields[k])
+        if "levels" in row:
+            fields["levels"] = checked_levels(row["levels"])
+        if "advice" in row:
+            fields["advice"] = checked_advice(row["advice"])
         result[key] = json.dumps(fields, ensure_ascii=False, sort_keys=True)
     return result
 

@@ -1,0 +1,129 @@
+[
+  {
+    "program": "Cloudflare for Startups",
+    "rule": "La vía autofinanciada tiene US$10.000 durante un año. El consumo R2 de Tier 3 tiene un sublímite de US$2.500.",
+    "action": "Calcula por servicio el gasto que habrías hecho durante la vigencia. Para R2 en Tier 3 usa el menor entre ese gasto y US$2.500.",
+    "source": "https://www.cloudflare.com/startups/",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Tier 3, solicitudes nuevas."
+  },
+  {
+    "program": "Cloudflare for Startups",
+    "rule": "La FAQ excluye Workers AI para nuevas startups desde el 1 de diciembre. También excluye AI Gateway y los cargos de Registrar.",
+    "action": "Separa los Workers de cómputo de la inferencia en Workers AI. Si todo tu gasto corresponde a servicios excluidos, pasa a otra vía.",
+    "source": "https://www.cloudflare.com/startups/",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Nuevos beneficiarios. Volver a comprobar las exclusiones antes de aplicar."
+  },
+  {
+    "program": "AWS Activate Founders",
+    "rule": "Founders exige una empresa autofinanciada que sea nueva en Activate, con web funcional y dentro del límite de antigüedad.",
+    "action": "Comprueba créditos Activate previos y que el sitio cargue antes de preparar la solicitud. Usa Portfolio solo si tienes la relación y el identificador de proveedor exigidos.",
+    "source": "https://aws.amazon.com/aws-startups/learn/everything-you-need-to-know-about-aws-activate-credits/",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Founders y distinción de Portfolio."
+  },
+  {
+    "program": "AWS Activate Founders",
+    "rule": "En el flujo oficial con AWS Startup Advisor el titular revisa y envía la solicitud que prepara el agente.",
+    "action": "Prepara las respuestas, identifica la cuenta de destino y entrega el último paso al titular. Comprueba el requisito de cuenta del flujo elegido antes de empezar.",
+    "source": "https://aws.amazon.com/aws-startups/credits/apply-using-your-ai-agent/",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Ruta oficial con Startup Advisor."
+  },
+  {
+    "program": "AWS Activate Founders",
+    "rule": "La bienvenida corresponde a una aprobación procesada. El crédito se abona a la cuenta indicada en la postulación.",
+    "action": "Tras recibir la bienvenida, revisa Credits en Billing and Cost Management en esa misma cuenta antes de volver a solicitar.",
+    "source": "https://repost.aws/knowledge-center/view-activate-credits",
+    "kind": "official_support",
+    "asOf": "2026-12-09",
+    "appliesTo": "Seguimiento después de aprobación."
+  },
+  {
+    "program": "Microsoft for Startups",
+    "rule": "La FAQ describe una entrada para nuevas cuentas de Azure sin inversor, con crédito inicial y un incremento condicionado a verificación.",
+    "action": "Verifica historial de Azure y qué cuenta será propietaria. Distingue el saldo inicial del siguiente tramo sujeto a verificación.",
+    "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/program-faqs",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Vía directa, clientes nuevos."
+  },
+  {
+    "program": "Google Cloud Start",
+    "rule": "El correo empresarial debe coincidir con el dominio público. La cuenta de facturación elegida recibirá el crédito. El sitio debe explicar la empresa y su producto.",
+    "action": "Comprueba dominio y web al inicio. El titular confirma en privado los 18 caracteres de su billing account y su relación con el proyecto.",
+    "source": "https://cloud.google.com/startup/faq",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Preselección y formulario de Google Cloud."
+  },
+  {
+    "program": "Google Cloud Start",
+    "rule": "Una startup con saldo aprobado no sabía si podía usarlo en Workspace o Firebase. La conversación identificó la cobertura del servicio y la vinculación de la cuenta como dudas distintas.",
+    "action": "Pregunta qué factura concreta se quiere cubrir. Contrasta la cobertura oficial y la vinculación del proyecto antes de asignar ahorro.",
+    "source": "https://discuss.google.dev/t/google-cloud-credits/160715",
+    "kind": "community",
+    "asOf": "2026-12-09",
+    "appliesTo": "Experiencia publicada en julio de 2024, posterior al canje. No establece elegibilidad vigente.",
+    "published": "2024-07-17"
+  },
+  {
+    "program": "Google Cloud Start",
+    "rule": "Los beneficios de Workspace y Maps se describen por separado de los créditos generales de Google Cloud.",
+    "action": "Pide el nombre exacto del servicio y valida los términos del beneficio separado antes de contar su valor.",
+    "source": "https://cloud.google.com/startup/faq",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Cálculo de ahorro y productos distintos de GCP."
+  },
+  {
+    "program": "PostHog for Startups",
+    "rule": "El programa general requiere dominio empresarial y aplica una sola vez por founder u organización. El handbook enumera herramientas de IA excluidas.",
+    "action": "Pregunta si alguien ya recibió el crédito para otra startup y qué producto van a pagar. Separa el gasto en analítica del gasto en herramientas excluidas.",
+    "source": "https://posthog.com/handbook/marketing/startups",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Programa general. La vía YC sigue reglas diferentes."
+  },
+  {
+    "program": "FID",
+    "rule": "Admite organizaciones y colectivos con proyectos en países elegibles. Las personas que aplican individualmente quedan excluidas. Hay un árbol de etapas y un presupuesto por actividad.",
+    "action": "Confirma quién postula y dónde ocurre el piloto. Descarga el formulario de la ronda y completa el presupuesto por actividad antes de abrir la cuenta del portal.",
+    "source": "https://fundinnovation.dev/en/launch-project",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Convocatoria general. Comprobar país y etapa."
+  },
+  {
+    "program": "Notion for Startups",
+    "rule": "La duración depende de verificación, afiliación y equipo. La FAQ contempla un mes para empresas de servicios o con menos de diez empleados.",
+    "action": "Recoge plantilla, actividad y plan actual. Usa plazas y meses plausibles al valorar el ahorro y deja la duración pendiente de aprobación.",
+    "source": "https://www.notion.com/help/notion-for-startups",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Rutas de startups, afiliadas y empresas pequeñas."
+  },
+  {
+    "program": "ElevenLabs Startup Grants",
+    "rule": "El programa busca un producto comercial duradero. Excluye campañas puntuales, agencias y consultoras, entre otros.",
+    "action": "Describe cómo se integra la voz en el producto, quién lo paga y cómo crecerá ese uso. Si el único objetivo es una pieza para el evento, descarta esta ruta.",
+    "source": "https://elevenlabs.io/startup-grants",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Programa de startup, distinto del beneficio Creator del evento."
+  },
+  {
+    "program": "Intercom Early Stage",
+    "rule": "El programa público de startups tiene un límite de tamaño y ofrece una vía distinta para que un acelerador solicite ser partner.",
+    "action": "Verifica tamaño del equipo y el programa concreto. Si postulas con TFD, usa las condiciones escritas de esa vía y separa descuento, consumo y licencias pendientes.",
+    "source": "https://www.intercom.com/early-stage",
+    "kind": "official",
+    "asOf": "2026-12-09",
+    "appliesTo": "Oferta pública de Early Stage. La página no prueba la concesión institucional de TFD."
+  }
+]

@@ -1,0 +1,3 @@
+# Motor opcional para ejecución continua. Python 3.11+.
+langgraph==1.3.1
+langgraph-checkpoint-sqlite==3.1.3

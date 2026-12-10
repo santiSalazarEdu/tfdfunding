@@ -26,6 +26,11 @@ def authorise(db, key, package_file):
             or package["cuenta"] != grant["cuenta"] or not package["destino"]
             or package["destino"] not in grant["rutas"][key]):
         sys.exit("El permiso no cubre esta cuenta, convocatoria o destino.")
+    special = package.get("acciones_especiales", [])
+    allowed = grant.get("acciones_especiales", [])
+    if (not isinstance(special, list) or not isinstance(allowed, list)
+            or any(not isinstance(item, str) or item not in allowed for item in special)):
+        sys.exit("Falta autorización expresa para una acción especial del paquete.")
     if grant["modo"] == "individual":
         if grant["versiones"].get(key) != digest:
             sys.exit("La versión carece de aprobación.")

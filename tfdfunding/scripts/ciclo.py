@@ -44,6 +44,11 @@ def prepare_plan(db, args, expiry):
         args.ciclos = min(row[0], args.ciclos)
         args.cada_horas = max(row[1], args.cada_horas)
         expiry = min(datetime.fromisoformat(row[2]), expiry)
+    db.execute("CREATE TABLE IF NOT EXISTS topes_casos (plan TEXT PRIMARY KEY, maximo INTEGER NOT NULL)")
+    cap = db.execute("SELECT maximo FROM topes_casos WHERE plan=?", (args.plan,)).fetchone()
+    if cap or row:
+        args.casos_por_turno = min(args.casos_por_turno, cap[0] if cap else 1)
+    db.execute("INSERT OR REPLACE INTO topes_casos VALUES (?,?)", (args.plan, args.casos_por_turno))
     db.execute("INSERT OR REPLACE INTO planes VALUES (?,?,?,?,0)",
                (args.plan, args.ciclos, args.cada_horas, expiry.isoformat()))
     db.commit()
@@ -59,7 +64,11 @@ def main():
     parser.add_argument("--archivo-catalogo", type=Path, help="Usa una copia JSON local en este turno")
     parser.add_argument("--plan", default="inicial", help="ID estable del período autorizado")
     parser.add_argument("--cerrar-plan", action="store_true", help="Cierra ese período definitivamente")
+    parser.add_argument("--casos-por-turno", type=int, default=1,
+                        help="Casos secuenciales del agente LangGraph en cada turno (1 a 5)")
     args = parser.parse_args()
+    if not 1 <= args.casos_por_turno <= 5:
+        parser.error("Elige entre 1 y 5 casos por turno.")
     if not args.plan.strip():
         parser.error("Se necesita un ID de plan.")
     expiry = None
@@ -75,6 +84,9 @@ def main():
         parser.error("Abre el expediente privado de la empresa con mandato.md.")
     if args.cerrar_plan and not Path("ciclos.sqlite3").is_file():
         parser.error("No hay historial de ciclos en este expediente.")
+    if (not args.cerrar_plan and not Path("empresa.json").exists()
+            and (Path("flujo.sqlite3").exists() or Path("perfil.json").exists())):
+        parser.error("Restauración incompleta. Recupera empresa.json antes de iniciar un turno.")
     skill = Path(__file__).resolve().parents[1] / "SKILL.md"
     if not args.cerrar_plan and not skill.is_file():
         parser.error("Falta SKILL.md en la instalación de este ejecutor.")
@@ -108,25 +120,42 @@ def main():
             stamp = now.isoformat()
             db.execute("INSERT INTO turnos (inicio,resultado,plan) VALUES (?, 'iniciado', ?)", (stamp, args.plan))
             db.commit()
-            try:
-                result = read_catalogue("actualizar", args.archivo_catalogo)
-                news = (f"Catálogo actualizado con {result['presentes']} vías y {len(result['cambios'])} cambios. "
-                        "Consulta catalogo.py ver --cambios y los expedientes relacionados.")
-            except (ValueError, OSError, sqlite3.Error, URLError) as error:
-                print(f"No se actualizó el catálogo: {error}", file=sys.stderr)
-                news = "Falló la actualización. Indica la fecha y origen de la última copia si existe."
-            remaining = (expiry - datetime.now(timezone.utc)).total_seconds()
-            if remaining <= 0 or Path("PAUSA").exists() or not Path("mandato.md").is_file():
-                return
-            # Una caída consume su turno. El próximo ciclo reconcilia el expediente.
-            run = subprocess.run(["codex", "exec", "--skip-git-repo-check", "--sandbox",
-                                  "workspace-write", prompt + " " + news], stdin=subprocess.DEVNULL,
-                                 pass_fds=(lock.fileno(),), timeout=min(1800, remaining), check=False)
-            db.execute("UPDATE turnos SET resultado=? WHERE inicio=?",
-                       (str(run.returncode), stamp))
+            if Path("empresa.json").is_file():
+                # Los datos privados de la empresa se quedan en el entorno acordado.
+                if sys.version_info < (3, 11):
+                    sys.exit("El motor LangGraph requiere Python 3.11 o superior.")
+                from flujo import tick
+                from operador import Operator
+                operator = Operator(min(time.time() + 1800, expiry.timestamp()), lock.fileno())
+                try:
+                    turn = tick(operator, args.casos_por_turno, args.archivo_catalogo)
+                    print(f"Turno completado: {len(turn['worked'])} caso(s), {turn['cases']} en el expediente.")
+                    code = 0
+                except (ValueError, OSError, RuntimeError, KeyError, TypeError, sqlite3.Error,
+                        subprocess.SubprocessError) as error:
+                    print(f"Turno pendiente: {error}", file=sys.stderr)
+                    code = 1
+            else:
+                print("Modo anterior. Para usar LangGraph inicializa el dominio con flujo.py iniciar.", file=sys.stderr)
+                try:
+                    result = read_catalogue("actualizar", args.archivo_catalogo)
+                    news = (f"Catálogo actualizado con {result['presentes']} vías y {len(result['cambios'])} cambios. "
+                            "Consulta catalogo.py ver --cambios y los expedientes relacionados.")
+                except (ValueError, OSError, sqlite3.Error, URLError) as error:
+                    print(f"No se actualizó el catálogo: {error}", file=sys.stderr)
+                    news = "Falló la actualización. Indica la fecha y origen de la última copia si existe."
+                remaining = (expiry - datetime.now(timezone.utc)).total_seconds()
+                if remaining <= 0 or Path("PAUSA").exists() or not Path("mandato.md").is_file():
+                    return
+                # Una caída consume su turno. El próximo ciclo reconcilia el expediente.
+                run = subprocess.run(["codex", "exec", "--skip-git-repo-check", "--sandbox",
+                                      "workspace-write", prompt + " " + news], stdin=subprocess.DEVNULL,
+                                     pass_fds=(lock.fileno(),), timeout=min(1800, remaining), check=False)
+                code = run.returncode
+            db.execute("UPDATE turnos SET resultado=? WHERE inicio=?", (str(code), stamp))
             db.commit()
-            if run.returncode or args.una_vez:
-                sys.exit(run.returncode)
+            if code or args.una_vez:
+                sys.exit(code)
 
 
 if __name__ == "__main__":

@@ -61,7 +61,7 @@ class CatalogueTest(unittest.TestCase):
         request = get.call_args.args[0]
         self.assertEqual(request.full_url, catalogo.FEED)
         self.assertEqual(request.get_header("Accept"), "application/json")
-        self.assertEqual(request.get_header("User-agent"), f"TFD-Funding/1.1 (+{catalogo.SITE})")
+        self.assertEqual(request.get_header("User-agent"), f"TFD-Funding/2.0 (+{catalogo.SITE})")
         self.assertEqual(get.call_args.kwargs["timeout"], 20)
         self.assertEqual(first["cambios"], {"demo": "nueva", "demo--referido": "nueva"})
         case = Path("expediente.md")
@@ -109,3 +109,28 @@ class CatalogueTest(unittest.TestCase):
         self.assertNotIn("decision", record)
         self.assertEqual(self.write([dict(a, filters=["referido", "evento"])])["cambios"], {})
         self.assertFalse(Path("envios.sqlite3").exists())
+
+    def test_new_route_advice_levels_and_community_preserve_provenance_and_old_feeds(self):
+        level = {"kind":"creditos", "access":"directo", "funding":"compatible", "benefit":"Crédito anual",
+                 "maximumUsd":10000}
+        advice = {"tip":"Workers AI excluido. R2 con tope propio.", "evidence":"Factura por producto",
+                  "fallback":"Usar plan gratuito", "sourceUrl":"https://provider.example/faq",
+                  "verifiedOn":"2026-12-09", "community":{"note":"Experiencia, sin vigencia garantizada",
+                                                         "url":"https://forum.example/123"}}
+        new = opportunity("nube", levels=[level], advice=advice)
+        old = opportunity("anterior")
+        self.write([old, new])
+        self.assertEqual(self.write([old,new])["cambios"], {})
+        stored = catalogo.run("ver", key="nube")["historial"][-1]["datos"]
+        self.assertEqual(stored["levels"], [level])
+        self.assertEqual(stored["advice"], advice)
+        undated = dict(advice)
+        del undated["verifiedOn"]
+        self.assertEqual(catalogo.checked_advice(undated), undated)
+        self.assertNotIn("advice", catalogo.run("ver",key="anterior")["historial"][-1]["datos"])
+        for bad in (dict(new,levels=[dict(level,maximumUsd=False)]),
+                    dict(new,advice=dict(advice,verifiedOn="hoy")),
+                    dict(new,advice=dict(advice,community={"note":"x","url":"file:///tmp/x"}))):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.write([bad])
+        self.assertEqual(self.write([old,new])["cambios"], {})
