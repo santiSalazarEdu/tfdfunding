@@ -14,22 +14,73 @@ from urllib.error import URLError
 from catalogo import run as read_catalogue
 
 
+def prepare_plan(db, args, expiry):
+    db.execute("BEGIN IMMEDIATE")
+    db.execute("CREATE TABLE IF NOT EXISTS turnos (inicio TEXT PRIMARY KEY, resultado TEXT)")
+    if "plan" not in {r[1] for r in db.execute("PRAGMA table_info(turnos)")}:
+        db.execute("ALTER TABLE turnos ADD COLUMN plan TEXT NOT NULL DEFAULT 'inicial'")
+    db.execute("""CREATE TABLE IF NOT EXISTS planes
+               (id TEXT PRIMARY KEY, limite INTEGER, horas REAL, hasta TEXT, cerrado INTEGER NOT NULL)""")
+    active = db.execute("SELECT id FROM planes WHERE cerrado=0").fetchone()
+    row = db.execute("SELECT limite,horas,hasta,cerrado FROM planes WHERE id=?", (args.plan,)).fetchone()
+    if active and active[0] != args.plan:
+        sys.exit("Cierra primero el plan vigente: " + active[0])
+    legacy = db.execute("""SELECT 1 FROM turnos WHERE plan='inicial'
+                        AND NOT EXISTS (SELECT 1 FROM planes WHERE id='inicial') LIMIT 1""").fetchone()
+    if legacy and args.plan != "inicial":
+        sys.exit("Los turnos anteriores pertenecen al plan inicial. Ciérralo antes de renovar.")
+    if args.cerrar_plan:
+        if not row and not legacy:
+            sys.exit("Plan desconocido.")
+        db.execute("INSERT OR IGNORE INTO planes VALUES (?,0,0,'',1)", (args.plan,))
+        db.execute("UPDATE planes SET cerrado=1 WHERE id=?", (args.plan,))
+        db.commit()
+        return None
+    if row and row[3]:
+        print("Plan cerrado.")
+        return None
+    if row:
+        # Un reinicio puede acortar los permisos, nunca ampliarlos.
+        args.ciclos = min(row[0], args.ciclos)
+        args.cada_horas = max(row[1], args.cada_horas)
+        expiry = min(datetime.fromisoformat(row[2]), expiry)
+    db.execute("INSERT OR REPLACE INTO planes VALUES (?,?,?,?,0)",
+               (args.plan, args.ciclos, args.cada_horas, expiry.isoformat()))
+    db.commit()
+    return expiry
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cada-horas", type=float, required=True)
-    parser.add_argument("--ciclos", type=int, required=True, help="Máximo total del plan")
-    parser.add_argument("--hasta", required=True, help="Fecha ISO con hora y zona")
+    parser.add_argument("--cada-horas", type=float)
+    parser.add_argument("--ciclos", type=int, help="Máximo total del plan")
+    parser.add_argument("--hasta", help="Fecha ISO con hora y zona")
     parser.add_argument("--una-vez", action="store_true", help="Un turno si ya vence")
     parser.add_argument("--archivo-catalogo", type=Path, help="Usa una copia JSON local en este turno")
+    parser.add_argument("--plan", default="inicial", help="ID estable del período autorizado")
+    parser.add_argument("--cerrar-plan", action="store_true", help="Cierra ese período definitivamente")
     args = parser.parse_args()
-    expiry = datetime.fromisoformat(args.hasta)
-    if (expiry.utcoffset() is None or not math.isfinite(args.cada_horas)
-            or args.cada_horas <= 0 or args.ciclos < 1):
-        parser.error("Define un horario con zona, un intervalo y un límite positivos.")
+    if not args.plan.strip():
+        parser.error("Se necesita un ID de plan.")
+    expiry = None
+    if not args.cerrar_plan:
+        if args.hasta is None or args.ciclos is None or args.cada_horas is None:
+            parser.error("Se requieren --hasta, --ciclos y --cada-horas.")
+        expiry = datetime.fromisoformat(args.hasta)
+        if (expiry.utcoffset() is None or not math.isfinite(args.cada_horas)
+                or args.cada_horas <= 0 or args.ciclos < 1):
+            parser.error("Define un horario con zona, un intervalo y un límite positivos.")
     os.umask(0o077)
-    if not Path("mandato.md").is_file():
+    if not args.cerrar_plan and not Path("mandato.md").is_file():
         parser.error("Abre el expediente privado de la empresa con mandato.md.")
-    prompt = ("Usa $tfdfunding. Lee mandato.md y el expediente de esta empresa. "
+    if args.cerrar_plan and not Path("ciclos.sqlite3").is_file():
+        parser.error("No hay historial de ciclos en este expediente.")
+    skill = Path(__file__).resolve().parents[1] / "SKILL.md"
+    if not args.cerrar_plan and not skill.is_file():
+        parser.error("Falta SKILL.md en la instalación de este ejecutor.")
+    prompt = (f"Lee y aplica la skill instalada en este archivo exacto: {skill}. "
+              "Resuelve sus referencias y scripts desde la carpeta de ese archivo. "
+              "Usa el directorio de trabajo actual para mandato.md y el expediente de la empresa. "
               "Respeta vigencia, revocación, límites y permisos. Ejecuta un ciclo "
               "dentro del alcance y guarda resultados y próximas acciones en disco. "
               "Comprueba PAUSA y mandato.md antes de cada escritura externa. "
@@ -39,11 +90,12 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             sys.exit("Ya hay un ciclo activo para esta empresa.")
-        db.execute("""CREATE TABLE IF NOT EXISTS turnos
-                   (inicio TEXT PRIMARY KEY, resultado TEXT)""")
+        expiry = prepare_plan(db, args, expiry)
+        if expiry is None:
+            return
         while Path("mandato.md").is_file() and not Path("PAUSA").exists():
             now = datetime.now(timezone.utc)
-            count, last = db.execute("SELECT count(*), max(inicio) FROM turnos").fetchone()
+            count, last = db.execute("SELECT count(*), max(inicio) FROM turnos WHERE plan=?", (args.plan,)).fetchone()
             if count >= args.ciclos or now >= expiry:
                 return
             if last:
@@ -54,7 +106,7 @@ def main():
                     time.sleep(min(60, (min(due, expiry) - now).total_seconds()))
                     continue
             stamp = now.isoformat()
-            db.execute("INSERT INTO turnos VALUES (?, 'iniciado')", (stamp,))
+            db.execute("INSERT INTO turnos (inicio,resultado,plan) VALUES (?, 'iniciado', ?)", (stamp, args.plan))
             db.commit()
             try:
                 result = read_catalogue("actualizar", args.archivo_catalogo)

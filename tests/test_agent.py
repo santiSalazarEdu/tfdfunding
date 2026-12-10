@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
+import sqlite3
 from pathlib import Path
 import subprocess
 import sys
@@ -87,9 +88,9 @@ class FundingAgentTest(unittest.TestCase):
         self.packet.write_text(json.dumps(self.payload))
         self.assertNotEqual(self.reserve(), 0)
 
-    def test_scheduler_restart_honours_interval_and_budget(self):
+    def runner(self):
         stand_in = self.work / "codex"
-        stand_in.write_text("#!/bin/sh\necho ok >> turns\n")
+        stand_in.write_text('#!/bin/sh\necho ok >> turns\nprintf "%s\\n" "$@" > args.txt\npwd > cwd.txt\n')
         stand_in.chmod(0o700)
         env = dict(os.environ, PATH=str(self.work) + os.pathsep + os.environ["PATH"])
         catalogue = self.work / "catalogo.json"
@@ -99,12 +100,56 @@ class FundingAgentTest(unittest.TestCase):
             "filters": [], "layer": "data"}]}))
         cmd = [sys.executable, SCRIPTS / "ciclo.py", "--archivo-catalogo", catalogue, "--hasta", self.permit["hasta"],
                "--una-vez", "--cada-horas", "24", "--ciclos", "2"]
+        return cmd, env
+
+    def test_scheduler_restart_honours_interval_and_budget(self):
+        cmd, env = self.runner()
         for count in ("2", "2", "1"):
             cmd[-1] = count
             subprocess.run(cmd, cwd=self.work, env=env, check=True)
         self.assertEqual((self.work / "turns").read_text().splitlines(), ["ok"])
         self.assertTrue((self.work / "catalogo-web.sqlite3").is_file())
 
+
+    def test_runner_loads_own_skill_and_renews_only_after_explicit_closure(self):
+        cmd, env = self.runner()
+        cmd[-1] = "1"
+        def call(argv):
+            return subprocess.run(argv, cwd=self.work, env=env, capture_output=True, text=True)
+
+        self.assertEqual(call(cmd + ["--plan", "diciembre"]).returncode, 0)
+        self.assertEqual(Path((self.work / "cwd.txt").read_text().strip()), self.work)
+        self.assertIn(str(SCRIPTS.parent / "SKILL.md"), (self.work / "args.txt").read_text())
+        self.assertEqual(self.action("heredar", "clic").returncode, 0)
+        self.assertEqual(self.action("confirmar", "RECIBO-PREVIO").returncode, 0)
+        self.assertNotEqual(call(cmd + ["--plan", "enero"]).returncode, 0)
+        cmd[-1] = "3"
+        self.assertEqual(call(cmd + ["--plan", "diciembre"]).returncode, 0)
+        self.assertEqual((self.work / "turns").read_text().splitlines(), ["ok"])
+        stop = [sys.executable, SCRIPTS / "ciclo.py", "--cerrar-plan", "--plan"]
+        self.assertEqual(call(stop + ["diciembre"]).returncode, 0)
+        self.assertEqual(call(cmd + ["--plan", "diciembre"]).returncode, 0)
+        self.assertEqual(call(cmd + ["--plan", "enero"]).returncode, 0)
+        self.assertEqual((self.work / "turns").read_text().splitlines(), ["ok", "ok"])
+        with sqlite3.connect(self.work / "ciclos.sqlite3") as db:
+            self.assertEqual(db.execute("SELECT plan FROM turnos ORDER BY inicio").fetchall(),
+                             [("diciembre",), ("enero",)])
+        self.assertEqual(self.action("ver").stdout.strip(), "confirmado")
+        (self.work / "mandato.md").unlink()
+        self.assertEqual(call(stop + ["enero"]).returncode, 0)
+        self.assertNotEqual(call(cmd + ["--plan", "enero"]).returncode, 0)
+        self.assertEqual((self.work / "turns").read_text().splitlines(), ["ok", "ok"])
+
+    def test_old_turns_migrate_to_initial_budget(self):
+        cmd, env = self.runner()
+        with sqlite3.connect(self.work / "ciclos.sqlite3") as db:
+            db.execute("CREATE TABLE turnos (inicio TEXT PRIMARY KEY, resultado TEXT)")
+            db.execute("INSERT INTO turnos VALUES (?, '0')", (datetime.now(timezone.utc).isoformat(),))
+        cmd[-1] = "1"
+        self.assertNotEqual(subprocess.run(cmd + ["--plan", "nuevo"], cwd=self.work, env=env,
+                                           capture_output=True).returncode, 0)
+        subprocess.run(cmd, cwd=self.work, env=env, check=True)
+        self.assertFalse((self.work / "turns").exists())
 
 if __name__ == "__main__":
     unittest.main()
