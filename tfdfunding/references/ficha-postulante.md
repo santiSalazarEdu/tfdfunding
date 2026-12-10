@@ -18,7 +18,7 @@ El agente prepara esta ficha investigando y el founder corrige solo lo que cambi
 
 ## Cola de aplicaciones
 
-Programa | Vía | ¿Inversión previa? | Tipo | Beneficio usable | Estado y cierre COT | Dato faltante | Link oficial | Responsable | Folio
+Programa y ronda | Vía | ¿Inversión previa? | Tipo | Valor incremental frente a la alternativa | Decisión y motivo | Estado y cierre con zona | Próxima acción y fecha | Link oficial | Responsable | Folio
 
 Ejemplos de decisión: AWS Activate Founders y Portfolio son vías distintas, aunque estén en un mismo portal. Portfolio puede depender de una afiliación. Un plan gratuito va a «Alternativas», no a «Grants solicitados». Un término de inversión no firmado no desbloquea una ruta institucional.
 
