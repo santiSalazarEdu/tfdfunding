@@ -4,7 +4,7 @@ Al abrir la skill, el founder puede trabajar en el chat. Para que siga después 
 
 ## Instalar y hacer el primer turno
 
-Requiere macOS, Linux o WSL, Python 3.11 o superior y una sesión de Codex CLI. Comprueba `codex --version` y `codex login status` en el entorno donde correrá. Si hay que iniciar sesión, usa `codex login` allí. Descarga y descomprime la skill primero. En los ejemplos cambia las rutas y el vencimiento por los que acordaste con el founder.
+Requiere macOS, Linux o WSL, Python 3.11 o superior y una sesión de Codex CLI. Comprueba `codex --version` y `codex login status` en el entorno donde correrá. Si hay que iniciar sesión, usa `codex login` allí. Primero clona el repositorio o descarga y descomprime el ZIP. Si clonaste el repositorio, usa la ruta absoluta de la carpeta interna `tfdfunding/tfdfunding`. Debe contener `SKILL.md` y `requirements.txt`. En los ejemplos cambia las rutas y el vencimiento por los que acordaste con el founder.
 
 ```sh
 skill="/ruta/absoluta/tfdfunding"

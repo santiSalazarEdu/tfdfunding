@@ -4,9 +4,27 @@ Trae el sitio de tu empresa y un gasto que quieras cubrir. El agente investiga q
 
 **[Descargar la última versión](https://github.com/santiSalazarEdu/tfdfunding/releases/latest)** · En la sección Assets, elige **tfdfunding.zip** · [Descargar las diapositivas](https://thefoundersdegree.com/hackathon/guia.pptx) · [Guía del taller](https://thefoundersdegree.com/hackathon/#guia) · [Versiones en GitHub](https://github.com/santiSalazarEdu/tfdfunding/releases)
 
+### Clona el repositorio e instala la skill
+
+En la terminal de tu proyecto, clona el repositorio público por HTTPS.
+
+```sh
+git clone https://github.com/santiSalazarEdu/tfdfunding.git
+```
+
+En GitHub Desktop, elige **File → Clone Repository → URL** y pega `https://github.com/santiSalazarEdu/tfdfunding.git`.
+
+La carpeta que contiene `SKILL.md`, `scripts/` y `references/` es **`tfdfunding/tfdfunding/`**. Copia esa carpeta interna completa a `.agents/skills/` en tu proyecto para **Codex**, o a `.claude/skills/` para **Claude Code**. El resultado en Codex debe ser `.agents/skills/tfdfunding/SKILL.md`. Abre una sesión nueva en tu proyecto y escribe `$tfdfunding` en Codex o `/tfdfunding` en Claude Code.
+
+Si ya instalaste Node.js, puedes instalar la skill desde el clon con este comando, ejecutado desde la misma carpeta donde clonaste el repositorio.
+
+```sh
+npx skills add ./tfdfunding --skill tfdfunding --agent codex --copy -y
+```
+
 ### Empieza en el hackathon
 
-1. En Claude, si tu cuenta permite subir skills, importa el ZIP como skill personalizada y habilítala. En Codex u otro host compatible con Agent Skills, puedes instalarla con `npx skills add santiSalazarEdu/tfdfunding --skill tfdfunding`. También puedes abrir la carpeta `tfdfunding/` en un host compatible.
+1. Instala la skill desde el clon con los pasos de arriba. Si usas Claude web y tu cuenta admite skills personalizadas, importa el ZIP de la última versión.
 2. Abre una sesión privada de tu empresa. Pega el mensaje de abajo con tu sitio y el gasto que quieres cubrir. Primero investiga el sitio y las fuentes públicas. Después lee la carpeta que elijas y contrasta sus hallazgos con tu contexto previo.
 3. Elige si enviarás tú, aprobarás cada solicitud o delegarás un programa o lote por un plazo definido. Para seguir mañana, conserva tu expediente en un espacio privado y persistente. Las cuentas, conectores y horarios dependen del host.
 
