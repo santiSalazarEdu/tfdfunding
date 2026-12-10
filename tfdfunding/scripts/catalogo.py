@@ -9,7 +9,7 @@ import sqlite3
 import sys
 from urllib.error import URLError
 from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 SITE = "https://thefoundersdegree.com/hackathon/"
 FEED = SITE + "oportunidades.json"
@@ -19,7 +19,8 @@ TEXT_FIELDS = ("id", "program", "route", "sourceUrl", "benefit", "context", "lay
 
 
 def load_feed(file):
-    with (file.open("rb") if file else urlopen(FEED, timeout=20)) as src:
+    request = Request(FEED, headers={"User-Agent": f"TFD-Funding/1.1 (+{SITE})", "Accept": "application/json"})
+    with (file.open("rb") if file else urlopen(request, timeout=20)) as src:
         raw = src.read(LIMIT + 1)
     if len(raw) > LIMIT:
         raise ValueError("El catálogo excede 8 MiB.")

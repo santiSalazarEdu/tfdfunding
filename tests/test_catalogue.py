@@ -57,7 +57,12 @@ class CatalogueTest(unittest.TestCase):
         with on_date("2026-12-01T10:00:00+00:00"), patch.object(catalogo, "urlopen",
                 return_value=BytesIO(feed([a, b]))) as get:
             first = catalogo.run("actualizar")
-        get.assert_called_once_with(catalogo.FEED, timeout=20)
+        get.assert_called_once()
+        request = get.call_args.args[0]
+        self.assertEqual(request.full_url, catalogo.FEED)
+        self.assertEqual(request.get_header("Accept"), "application/json")
+        self.assertEqual(request.get_header("User-agent"), f"TFD-Funding/1.1 (+{catalogo.SITE})")
+        self.assertEqual(get.call_args.kwargs["timeout"], 20)
         self.assertEqual(first["cambios"], {"demo": "nueva", "demo--referido": "nueva"})
         case = Path("expediente.md")
         private = "demo y demo--referido = empresa/piloto/ronda1; avanzar; responsable Ana."
